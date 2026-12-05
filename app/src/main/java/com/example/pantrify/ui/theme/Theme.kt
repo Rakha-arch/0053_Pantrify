@@ -1,57 +1,76 @@
 package com.example.pantrify.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+private fun schemeOf(p: Palette, dark: Boolean) = if (dark) {
+    darkColorScheme(
+        primary = p.accent,
+        onPrimary = p.onAccent,
+        primaryContainer = p.accentSoft,
+        onPrimaryContainer = p.accent,
+        secondary = p.accent,
+        onSecondary = p.onAccent,
+        secondaryContainer = p.accentSoft,
+        onSecondaryContainer = p.accent,
+        tertiary = p.accent,
+        onTertiary = p.onAccent,
+        background = p.ink,
+        onBackground = p.textMain,
+        surface = p.panel,
+        onSurface = p.textMain,
+        surfaceVariant = p.panelDeep,
+        onSurfaceVariant = p.textMuted,
+        surfaceContainer = p.panel,
+        surfaceContainerHigh = p.panel,
+        surfaceContainerHighest = p.panelDeep,
+        outline = p.line,
+        outlineVariant = p.line,
+        error = p.danger,
+        onError = p.panel,
+        errorContainer = p.dangerSoft,
+        onErrorContainer = p.danger
+    )
+} else {
+    lightColorScheme(
+        primary = p.accent,
+        onPrimary = p.onAccent,
+        primaryContainer = p.accentSoft,
+        onPrimaryContainer = p.accent,
+        secondary = p.accent,
+        onSecondary = p.onAccent,
+        secondaryContainer = p.accentSoft,
+        onSecondaryContainer = p.accent,
+        tertiary = p.accent,
+        onTertiary = p.onAccent,
+        background = p.ink,
+        onBackground = p.textMain,
+        surface = p.panel,
+        onSurface = p.textMain,
+        surfaceVariant = p.panelDeep,
+        onSurfaceVariant = p.textMuted,
+        surfaceContainer = p.panel,
+        surfaceContainerHigh = p.panel,
+        surfaceContainerHighest = p.panelDeep,
+        outline = p.line,
+        outlineVariant = p.line,
+        error = p.danger,
+        onError = p.panel,
+        errorContainer = p.dangerSoft,
+        onErrorContainer = p.danger
+    )
+}
 
 @Composable
 fun PantrifyTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    darkTheme: Boolean = ThemeState.dark,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+    val palette = if (darkTheme) DarkPalette else LightPalette
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = schemeOf(palette, darkTheme),
         typography = Typography,
         content = content
     )
